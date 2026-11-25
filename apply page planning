@@ -1,6 +1,9 @@
 Job application page (apply.html)
+
 This page has a form that allows a potential candidate to register their interest in the advertised
-position. HTML5 data validation should be used to check the user’s input.
+position. 
+
+HTML5 data validation should be used to check the user’s input.
 The form will allow a potential applicant to fill in the following:
 *Field Format requirement
 *Job reference number exactly 5 alphanumeric characters
@@ -14,15 +17,18 @@ The form will allow a potential applicant to fill in the following:
 *VIC,NSW,QLD,NT,WA,SA,TAS,ACT
 *Postcode exactly 4 digits
 *Email address validate format
-Phone number 8 to 12 digits, or spaces
-Skill list - the last item in list
-should read “Other skills...”
-checkbox inputs
-Other skills textarea
+*Phone number 8 to 12 digits, or spaces
+*Skill list - the last item in list
+*should read “Other skills...”
+*checkbox inputs
+*Other skills textarea
+
 All inputs should have labels. All form values, except the comment textarea are ‘required’ or have
 a default value (e.g. select and checkbox inputs). The user should not be able to submit the form
 if any of these required fields are blank.
+
 Data Submission to Server
+
 The form should have a submit button labelled “Apply”. When this button is clicked the name-
 values from the associated form should be sent to the server using the post http method. The
 server action address is https://mercury.swin.edu.au/it000000/formtest.php. The server will then
