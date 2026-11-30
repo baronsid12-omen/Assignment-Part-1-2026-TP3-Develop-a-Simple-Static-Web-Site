@@ -1,0 +1,83 @@
+/* PAGE LAYOUT */
+
+/* Box sizing */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+/* Shared page dimensions */
+header,
+main,
+footer {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem;
+}
+
+/* Header spacing */
+header h1 {
+    margin: 0 0 .25rem;
+}
+
+header p {
+    margin: 0;
+}
+
+/* Navigation layout */
+nav ul {
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Two-column page layout */
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Job information layout */
+.jobmeta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .35rem 1rem;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.jobmeta dd {
+    margin: 0;
+}
+
+/* Heading spacing */
+h3 {
+    margin-top: 1.5rem;
+}
+
+section h2 {
+    margin-bottom: .25rem;
+}
+
+/* Sidebar layout */
+aside {
+    padding: 1rem 1.25rem;
+}
+
+aside h2 {
+    margin-top: 0;
+}
+
+/* Responsive layout */
+@media (max-width: 52rem) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
