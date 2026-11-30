@@ -73,6 +73,32 @@ nav a {
     align-items: start;
 }
 
+table {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+
+th, td {
+    border-collapse: collapse;
+    padding: 8px;
+}
+
+.TNE {
+    background-color: rgb(161, 218, 237);
+}
+
+.COS31 {
+    background-color: rgb(109, 169, 229);
+}
+
+.COS32 {
+    background-color: rgb(221, 190, 241);
+}
+
+.COS29 {
+    background-color: rgb(171, 206, 215);
+}
+
 @media (max-width: 52rem) {
     .layout {
         grid-template-columns: 1fr;
