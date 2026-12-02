@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apply Page | AceIT</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Careers@Ace IT</h1>
+        <p>Register your interest in our current vacanies</p>
+        <!-- <nav aria-label="Main">
+            <ul>
+                <li><a href="job-descriptions.html">Position descriptions</a></li>
+                <li><a href="apply.html" aria-current="page">Apply</a></li> 
+            </ul>
+        </nav> -->
+        <link rel="stylesheet" href="styles/applystyle.css">
+    </header>
+
+    <main class="layout">
+        <div>
+            <h2>Job Application Form</h2>
+            <p>
+                All fields are required when indicated (*). Check out our current IT
+                <a href="jobs.html">vacancies</a> to help fill out our form!
+            </p>
+
+            <form action="https://mercury.swin.edu.au/it000000/formtest.php" method="post">
+
+                <section>
+                    <fieldset>
+                        <legend>Position</legend>
+                        <div class="field">
+                            <label for="jobref">Job reference number*</label>
+                            <input type="text" id="jobref" name="jobref" required maxlength="5" minlength="5"
+                                pattern="[A-Za-z0-9]{5}" title="Exactly 5 letters or numbers, e.g. CY482">
+                            <span class="hint">Exactly 5 letters or numbers</span>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <section>
+                    <fieldset>
+                        <legend>Personal details</legend>
+
+                        <div class="field">
+                            <label for="firstname">First name*</label>
+                            <input type="text" id="firstname" name="firstname" required maxlength="20"
+                                pattern="[A-Za-z]{1,20}" title="Letters only, up to 20 characters">
+                        </div>
+
+                        <div class="field">
+                            <label for="lastname">Last name*</label>
+                            <input type="text" id="lastname" name="lastname" required maxlength="20"
+                                pattern="[A-Za-z]{1,20}" title="Letters only, up to 20 characters">
+                        </div>
+
+                        <div class="field">
+                            <label for="dob">Date of birth*</label>
+                            <input type="text" id="dob" name="dob" required placeholder="dd/mm/yyyy" maxlength="10"
+                                pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}"
+                                title="Use the format dd/mm/yyyy, e.g. 25/12/1998">
+                            <span class="hint">Format: dd/mm/yyyy</span>
+                        </div>
+
+                        <div class="field">
+                            <fieldset class="inline-options">
+                                <legend>Gender*</legend>
+                                <label for="female"><input type="radio" id="female" name="gender" value="female"
+                                        required> Female</label>
+                                <label for="male"><input type="radio" id="male" name="gender" value="male"> Male</label>
+                                <label for="nonbinary"><input type="radio" id="nonbinary" name="gender"
+                                        value="non-binary"> Non-binary</label>
+                                <label for="undisclosed"><input type="radio" id="undisclosed" name="gender"
+                                        value="undisclosed"> Prefer not to say</label>
+                            </fieldset>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <section>
+                    <fieldset>
+                        <legend>Address</legend>
+
+                        <div class="field">
+                            <label for="street">Street address*</label>
+                            <input type="text" id="street" name="street" required maxlength="40">
+                        </div>
+
+                        <div class="field">
+                            <label for="suburb">Suburb/town*</label>
+                            <input type="text" id="suburb" name="suburb" required maxlength="40">
+                        </div>
+
+                        <div class="field">
+                            <label for="state">State*</label>
+                            <select id="state" name="state" required>
+                                <option value="">Select a state</option>
+                                <option value="VIC">VIC</option>
+                                <option value="NSW">NSW</option>
+                                <option value="QLD">QLD</option>
+                                <option value="NT">NT</option>
+                                <option value="WA">WA</option>
+                                <option value="SA">SA</option>
+                                <option value="TAS">TAS</option>
+                                <option value="ACT">ACT</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="postcode">Postcode*</label>
+                            <input type="text" id="postcode" name="postcode" required inputmode="numeric" maxlength="4"
+                                minlength="4" pattern="[0-9]{4}" title="Exactly 4 digits">
+                        </div>
+                    </fieldset>
+                </section>
+
+                <section>
+                    <fieldset>
+                        <legend>Contact details</legend>
+
+                        <div class="field">
+                            <label for="email">Email address*</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="phone">Mobile*</label>
+                            <input type="tel" id="phone" name="phone" required maxlength="12" pattern="[0-9 ]{8,12}"
+                                title="8 to 12 digits or spaces">
+                            <span class="hint">8 to 12 digits or spaces</span>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <section>
+                    <fieldset>
+                        <legend>Skills</legend>
+                        <p class="hint">Select all that apply.*</p>
+                        <ul class="skills">
+                            <li><label class="choice" for="skill-python"><input type="checkbox" id="skill-python"
+                                        name="skills[]" value="python" checked> Python</label></li>
+                            <li><label class="choice" for="skill-powershell"><input type="checkbox"
+                                        id="skill-powershell" name="skills[]" value="powershell"> PowerShell</label>
+                            </li>
+                            <li><label class="choice" for="skill-siem"><input type="checkbox" id="skill-siem"
+                                        name="skills[]" value="siem"> SIEM tools</label></li>
+                            <li><label class="choice" for="skill-network"><input type="checkbox" id="skill-network"
+                                        name="skills[]" value="networking"> Networking and firewalls</label></li>
+                            <li><label class="choice" for="skill-m365"><input type="checkbox" id="skill-m365"
+                                        name="skills[]" value="microsoft365"> Microsoft 365 administration</label></li>
+                            <li><label class="choice" for="skill-ad"><input type="checkbox" id="skill-ad"
+                                        name="skills[]" value="active-directory"> Active Directory</label></li>
+                            <li><label class="choice" for="skill-service"><input type="checkbox" id="skill-service"
+                                        name="skills[]" value="customer-service"> Customer service</label></li>
+                            <li><label class="choice" for="skill-other"><input type="checkbox" id="skill-other"
+                                        name="skills[]" value="other"> Other skills...</label></li>
+                        </ul>
+
+                        <div class="field">
+                            <label for="otherskills">Other skills</label>
+                            <textarea id="otherskills" name="otherskills" rows="5"
+                                placeholder="Describe any other relevant skills or experience"></textarea>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <button type="submit">Apply</button>
+            </form>
+        </div>
+
+        <aside aria-label="Application help">
+            <h2>Before you apply</h2>
+            <ul>
+                <li>Check the reference number on the position description</li>
+                <li>Use a phone number and email we can reach you on</li>
+                <li>Selecting "Other skills..." lets you add more detail in the text box</li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ace IT Pty Ltd. All rights reserved.</p>
+        <p>
+            Questions about applying? Contact
+            <a href="mailto:careers@aceit.com.au">careers@aceit.com.au</a>.
+        </p>
+    </footer>
+
+</body>
+
+</html>
