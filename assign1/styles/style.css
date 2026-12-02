@@ -1,12 +1,24 @@
-/* TYPOGRAPHY */
 
-/* Base typography */
+/*
+Master stylesheet for Ace IT
+
+Sections:
+1. Typography
+2. Global Layout
+3. Visual Design
+4. Page-Specific Styles
+*/
+
+
+/*#region 1. TYPOGRAPHY*/
+
+/* Base Typography */
 body {
     font-family: Georgia, "Times New Roman", serif;
     line-height: 1.6;
 }
 
-/* Sans-serif elements */
+/* Sans-serif Elements */
 h1,
 h2,
 h3,
@@ -18,7 +30,7 @@ footer,
     font-family: "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
-/* Navigation text */
+/* Navigation Text */
 nav ul {
     list-style: none;
 }
@@ -27,6 +39,238 @@ nav a {
     font-weight: 600;
 }
 
+/* Sidebar Typography */
+aside {
+    font-size: .95rem;
+}
+
+aside h2 {
+    font-size: 1.1rem;
+}
+
+/* Footer Typography */
+footer {
+    font-size: .9rem;
+}
+
+/*#endregion*/
+
+/*#region 2. GLOBAL LAYOUT*/
+
+/* Box Sizing */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+/* Shared Page Dimensions */
+header,
+main,
+footer {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem;
+}
+
+/* Header Spacing */
+header h1 {
+    margin: 0 0 .25rem;
+}
+
+header p {
+    margin: 0;
+}
+
+/* Navigation Layout */
+nav ul {
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Heading Spacing */
+h3 {
+    margin-top: 1.5rem;
+}
+
+section h2 {
+    margin-bottom: .25rem;
+}
+
+/* Sidebar Layout */
+aside {
+    padding: 1rem 1.25rem;
+}
+
+aside h2 {
+    margin-top: 0;
+}
+
+/*#endregion*/
+
+
+/*#region 3. VISUAL DESIGN*/
+
+/* Colour Variables */
+:root {
+    --ink: #EDF5FF;
+    --muted: #B6C9DA;
+    --paper: #081522;
+    --panel: rgba(23, 47, 73, 0.82);
+    --rule: rgba(144, 181, 212, 0.28);
+    --accent: #78C5FF;
+}
+
+/* Base Appearance */
+body {
+    color: var(--ink);
+    background-color: var(--paper);
+
+    background-image:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(42, 112, 178, 0.24),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(38, 87, 147, 0.20),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #081522 0%,
+            #10263D 50%,
+            #0B1B2D 100%
+        );
+
+    background-attachment: fixed;
+}
+
+/* Header */
+header {
+    border-bottom: 3px solid var(--accent);
+}
+
+header h1 {
+    color: var(--accent);
+}
+
+header p {
+    color: var(--muted);
+}
+
+/* Navigation */
+nav a {
+    color: var(--accent);
+    transition: color 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--ink);
+}
+
+/* Sidebar */
+aside {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+}
+
+/* Links & Headings */
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--ink);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+section h2 {
+    color: var(--accent);
+}
+button,
+input[type="submit"],
+input[type="reset"] {
+    background-color: #1D4568;
+    color: var(--ink);
+    border-color: var(--rule);
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background-color: #28618F;
+}
+
+/* Glassmorphism */
+header,
+main > section,
+main article,
+aside {
+    background: linear-gradient(
+        135deg,
+        rgba(190, 224, 255, 0.16),
+        rgba(20, 49, 79, 0.30) 55%,
+        rgba(16, 35, 63, 0.36)
+    );
+
+    backdrop-filter: blur(24px) saturate(160%);
+
+    border: 1px solid rgba(190, 224, 255, 0.30);
+    border-radius: 18px;
+
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.28),
+        0 4px 12px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Form Colours */
+input,
+select,
+textarea {
+    background-color: #142B43;
+    color: var(--ink);
+    border-color: var(--rule);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+}
+
+
+/*#endregion*/
+
+/*#region 4. PAGE-SPECIFIC STYLES*/
+
+
+/*#region INDEX.HTML*/
+
+/* Homepage-specific styling goes here */
+
+/*#endregion*/
+
+
+/*#region JOBS.HTML*/
+
+/* Two-column Page Layout */
 .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 17rem;
@@ -34,23 +278,7 @@ nav a {
     align-items: start;
 }
 
-@media (max-width: 52rem) {
-    .layout {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* article {
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 1.5rem;
-    margin-bottom: 2rem;
-} */
-
-/*article h2 {
-    color: var(--accent);
-    margin-bottom: .25rem;
-} */
-
+/* Job Information */
 .jobmeta {
     display: grid;
     grid-template-columns: max-content 1fr;
@@ -65,16 +293,83 @@ nav a {
     font-weight: 700;
 }
 
-/* Sidebar typography */
-aside {
-    font-size: .95rem;
+.jobmeta dd {
+    margin: 0;
 }
 
-aside h2 {
-    font-size: 1.1rem;
+/* Responsive Layout */
+@media (max-width: 52rem) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
 }
 
-/* Footer typography */
-footer {
-    font-size: .9rem;
+/*#endregion*/
+
+
+/*#region APPLY.HTML*/
+
+/* Application form styling goes here */
+
+/*#endregion*/
+
+
+
+/*#region ABOUT.HTML*/
+
+/* Content spacing */
+.page-about main > section {
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    min-width: 0;
 }
+
+/* Keep more of the timetable visible on narrow screens. */
+@media (max-width: 40rem) {
+    .page-about main > .timetable-panel {
+        padding-inline: 1rem;
+    }
+}
+
+/* Scrollable timetable container */
+.page-about .timetable-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Timetable */
+.page-about .timetable-scroll table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+/* Table cells */
+.page-about .timetable-scroll th,
+.page-about .timetable-scroll td {
+    border: 1px solid var(--rule);
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Table headings */
+.page-about .timetable-scroll th {
+    background: rgba(31, 78, 121, 0.10);
+    color: var(--accent);
+}
+
+/*#endregion*/
+
+
+
+/*#region ENHANCEMENTS.HTML*/
+
+/* Enhancements page styling goes here */
+
+/*#endregion*/
+
+
+/*#endregion*/
