@@ -27,7 +27,40 @@ nav a {
     font-weight: 600;
 }
 
-/* Job information */
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 52rem) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* article {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+} */
+
+/*article h2 {
+    color: var(--accent);
+    margin-bottom: .25rem;
+} */
+
+.jobmeta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .35rem 1rem;
+    background: var(--panel);
+    padding: 1rem;
+    border-left: 4px solid var(--accent);
+    margin: 1rem 0;
+}
+
 .jobmeta dt {
     font-weight: 700;
 }
