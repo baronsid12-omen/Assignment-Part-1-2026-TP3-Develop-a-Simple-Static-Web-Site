@@ -361,6 +361,11 @@ textarea::placeholder {
     color: var(--accent);
 }
 
+img {
+    width:300px;
+    height: auto;
+}
+
 /*#endregion*/
 
 
