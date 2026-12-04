@@ -293,8 +293,16 @@ textarea::placeholder {
 .card {
     background: #B6C9DA;
     padding: 1.5rem;
-    border-radius: 8px;
+    border: 1px solid #eee;
     width: 200px;
+    box-shadow: 0 4px 6px black;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 12px 24px black;
+    transform: translateY(-10px);
+    border-color: #28618F;
 }
 
 .hometext h2, p {
@@ -438,3 +446,73 @@ textarea::placeholder {
 
 
 /*#endregion*/
+
+.enhancements {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.enhancements h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #081522;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+details {
+    margin-bottom: 12px;
+    border: 1px solid #0B1B2D;
+    border-radius: 6px;
+    background: #B6C9DA;
+    transition: all 0.2s ease-in-out;
+}
+
+details:hover {
+    border-color: #1D4568;
+    box-shadow: 0 2px 4px #081522;
+}
+
+summary {
+    padding: 16px, 20px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #1f2937;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+summary::-webkit-details-maker {
+    display: none;
+}
+
+summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    color: #eee;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+}
+
+details[open] summary::after {
+    content: '-';
+    color:rgba(16, 35, 63, 0.36);
+}
+
+details[open] {
+    border-color: rgba(16, 35, 63, 0.36);
+    box-shadow: 0 4px 6px -1px rgba(16, 35, 63, 0.36);
+}
+
+.answer {
+    padding: 0 20px 20px 20px;
+    color: #B6C9DA;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    border-top: 1px solid #EDF5FF;
+    margin-top: 0;
+    padding-top: 12px;
+}
