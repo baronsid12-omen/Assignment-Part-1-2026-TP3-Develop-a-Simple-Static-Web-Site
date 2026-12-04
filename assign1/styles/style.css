@@ -291,10 +291,15 @@ textarea::placeholder {
 }
 
 .card {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 2rem;
-    flex-wrap: wrap;
+    background: #b8ccf4;
+    padding: 1.5rem;
+    border-radius: 8px;
+    width: 200px;
+}
+
+.hometext h2, p {
+    text-align: center;
+    font-size: bold;
 }
 
 .home {
