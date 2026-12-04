@@ -370,7 +370,7 @@ textarea::placeholder {
 }
 
 #id {
-    width: 500px;
+    width: 300px;
     height: auto;
     border: 2px solid black;
     align-self: center;
