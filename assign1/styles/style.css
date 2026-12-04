@@ -30,6 +30,12 @@ footer,
     font-family: "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
+nav .logo {
+    color: #78C5FF;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
 /* Navigation Text */
 nav ul {
     list-style: none;
@@ -267,6 +273,38 @@ textarea::placeholder {
 
 /*#endregion*/
 
+
+.button {
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #B6C9DA;
+    color: #081522;
+    border-radius: 4px;
+}
+
+.cards {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.home {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(23, 47, 73, 0.82), rgba(144, 181, 212, 0.28));
+    color: #EDF5FF;
+    padding: 2rem;
+}
+
+.home h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
 
 /*#region JOBS.HTML*/
 
