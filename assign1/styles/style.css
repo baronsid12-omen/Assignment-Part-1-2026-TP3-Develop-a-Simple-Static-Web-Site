@@ -447,6 +447,7 @@ textarea::placeholder {
 
 /*#endregion*/
 
+
 .enhancements {
     max-width: 700px;
     margin: 60px auto;
@@ -509,7 +510,7 @@ details[open] {
 
 .answer {
     padding: 0 20px 20px 20px;
-    color: #B6C9DA;
+    color: #0B1B2D;
     line-height: 1.6;
     font-size: 0.95rem;
     border-top: 1px solid #EDF5FF;
