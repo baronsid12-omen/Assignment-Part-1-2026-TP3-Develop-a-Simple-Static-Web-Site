@@ -291,7 +291,7 @@ textarea::placeholder {
 }
 
 .card {
-    background: rgba(23, 47, 73, 0.82);
+    background: #B6C9DA;
     padding: 1.5rem;
     border-radius: 8px;
     width: 200px;
