@@ -285,6 +285,14 @@ textarea::placeholder {
 .cards {
     display: flex;
     gap: 1.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.card {
+    display: flex;
+    gap: 1.5rem;
     margin-top: 2rem;
     flex-wrap: wrap;
 }
