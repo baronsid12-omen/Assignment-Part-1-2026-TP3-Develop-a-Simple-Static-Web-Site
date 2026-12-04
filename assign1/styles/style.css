@@ -361,9 +361,12 @@ textarea::placeholder {
     color: var(--accent);
 }
 
-img {
+.images {
     width:300px;
     height: auto;
+    clear: both;
+    float: right;
+    border: 2px solid black;
 }
 
 
