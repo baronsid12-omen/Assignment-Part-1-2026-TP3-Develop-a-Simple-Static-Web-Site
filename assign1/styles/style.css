@@ -362,11 +362,18 @@ textarea::placeholder {
 }
 
 .images {
-    width:300px;
+    width: 300px;
     height: auto;
     clear: both;
     float: right;
     border: 2px solid black;
+}
+
+#id {
+    width: 500px;
+    height: auto;
+    border: 2px solid black;
+    align-self: center;
 }
 
 
