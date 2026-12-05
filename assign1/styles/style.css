@@ -158,7 +158,6 @@ footer {
 }
 /*#endregion*/
 
-
 /*#region 3. VISUAL DESIGN*/
 
 /* Colour Variables */
@@ -398,7 +397,6 @@ textarea::placeholder {
 }
 /*#endregion*/
 
-
 /*#region JOBS.HTML*/
 
 /* Short Description */
@@ -441,7 +439,6 @@ textarea::placeholder {
     }
 }
 /*#endregion*/
-
 
 /*#region APPLY.HTML*/
 
@@ -582,7 +579,6 @@ textarea::placeholder {
 }
 /*#endregion*/
 
-
 /*#region ABOUT.HTML*/
 
 /* Content Spacing */
@@ -667,7 +663,6 @@ textarea::placeholder {
     }
 }
 /*#endregion*/
-
 
 /*#region ENHANCEMENTS.HTML*/
 
@@ -822,5 +817,74 @@ textarea::placeholder {
 
 /*#endregion*/
 
+/*#region faq.HTML*/
+
+/* faq page styling goes here */
+.enhancements{
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.enhancements h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #a2d0ff;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+details {
+    margin-bottom: 12px;
+    border: 1px solid #0B1B2D;
+    border-radius: 6px;
+    background: #B6C9DA;
+    transition: all 0.2s ease-in-out;
+}
+
+details:hover {
+    border-color: #1D4568;
+    box-shadow: 0 2px 4px #081522;
+}
+
+summary {
+    padding: 16px, 20px;
+    cursor: pointer;
+    font-weight: 500;
+    color: rgba(140, 46, 203, 0.931);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    color: #01e24481;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+}
+
+details[open] summary::after {
+    content: '-';
+    color:rgba(255, 4, 0, 0.751);
+}
+
+details[open] {
+    border-color: rgba(16, 35, 63, 0.36);
+    box-shadow: 0 4px 6px -1px rgba(16, 35, 63, 0.36);
+}
+
+.answer {
+    padding: 0 20px 20px 20px;
+    color: rgba(140, 46, 203, 0.931);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    border-top: 1px solid #EDF5FF;
+    margin-top: 0;
+    padding-top: 12px;
+}
+/*#endregion*/
 
 /*#endregion*/
