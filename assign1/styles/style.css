@@ -1,4 +1,3 @@
-
 /*
 Master stylesheet for Ace IT
 
@@ -8,7 +7,6 @@ Sections:
 3. Visual Design
 4. Page-Specific Styles
 */
-
 
 /*#region 1. TYPOGRAPHY*/
 
@@ -30,6 +28,7 @@ footer,
     font-family: "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
+/* Navigation Logo */
 nav .logo {
     color: #78C5FF;
     font-size: 1.4rem;
@@ -40,7 +39,6 @@ nav .logo {
 nav ul {
     list-style: none;
 }
-
 
 /* Sidebar Typography */
 aside {
@@ -55,50 +53,39 @@ aside h2 {
 footer {
     font-size: .9rem;
 }
-
 /*#endregion*/
 
+
 /*#region 2. GLOBAL LAYOUT*/
-
-/*Navigation Bar and Buttons */
-
-.navbar{
-    display: flex;
-    gap: 12px;
-}
-
-.navbtn{
-    display: inline-block;
-    background-color: #28618F;
-    position: right;
-    padding: 5px 15px;
-    text-decoration: none; /* removed yucky underline */
-    border-radius: 18px;
-}
-
-.navbtn:hover{
-    background-color: #1D4568;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px #E2DFD2 ;
-}
-
 
 /* Box Sizing */
 * {
     box-sizing: border-box;
 }
 
+/* Page Structure */
 body {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Shared Page Dimensions */
 header,
 main,
 footer {
+    width: 100%;
     max-width: 62rem;
-    margin: 0 auto;
+    margin-left: auto;
+    margin-right: auto;
     padding: 1.5rem 1.25rem;
+}
+
+/* Main Content */
+main {
+    flex: 1 0 auto;
+    min-width: 0;
 }
 
 /* Header Spacing */
@@ -111,12 +98,36 @@ header p {
 }
 
 /* Navigation Layout */
+.navbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 nav ul {
     padding: 0;
     margin: 1rem 0 0;
     display: flex;
     gap: 1.5rem;
     flex-wrap: wrap;
+}
+
+/* Navigation Buttons */
+.navbtn {
+    display: inline-block;
+    background-color: #28618F;
+    padding: 5px 15px;
+    text-decoration: none;
+    border-radius: 18px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.navbtn:hover {
+    background-color: #1D4568;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(226, 223, 210, 0.3);
+    text-decoration: none;
 }
 
 /* Heading Spacing */
@@ -137,6 +148,14 @@ aside h2 {
     margin-top: 0;
 }
 
+/* Footer Layout */
+footer {
+    flex-shrink: 0;
+    clear: both;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
 /*#endregion*/
 
 
@@ -150,6 +169,8 @@ aside h2 {
     --panel: rgba(23, 47, 73, 0.82);
     --rule: rgba(144, 181, 212, 0.28);
     --accent: #78C5FF;
+    --accent-warm: #F2CB83;
+    --accent-mint: #86D9C5;
 }
 
 /* Base Appearance */
@@ -160,12 +181,12 @@ body {
     background-image:
         radial-gradient(
             circle at 15% 20%,
-            rgba(42, 112, 178, 0.24),
+            rgba(53, 156, 154, 0.17)
             transparent 45%
         ),
         radial-gradient(
             circle at 85% 80%,
-            rgba(38, 87, 147, 0.20),
+            rgba(242, 203, 131, 0.10)
             transparent 45%
         ),
         linear-gradient(
@@ -191,7 +212,6 @@ header p {
     color: var(--muted);
 }
 
-
 /* Sidebar */
 aside {
     background: var(--panel);
@@ -204,7 +224,7 @@ footer {
     color: var(--muted);
 }
 
-/* Links & Headings */
+/* Links and Headings */
 a {
     color: var(--accent);
 }
@@ -221,12 +241,15 @@ a:focus-visible {
 section h2 {
     color: var(--accent);
 }
+
+/* Buttons */
 button,
 input[type="submit"],
 input[type="reset"] {
     background-color: #1D4568;
     color: var(--ink);
-    border-color: var(--rule);
+    border: 1px solid var(--rule);
+    cursor: pointer;
 }
 
 button:hover,
@@ -271,56 +294,21 @@ input::placeholder,
 textarea::placeholder {
     color: var(--muted);
 }
-
-
 /*#endregion*/
+
 
 /*#region 4. PAGE-SPECIFIC STYLES*/
 
-
 /*#region INDEX.HTML*/
 
-/* Homepage-specific styling goes here */
-
-/*#endregion*/
-
-
-.button {
-    margin-top: 1.5rem;
-    padding: 0.75rem 1.5rem;
-    background: #B6C9DA;
-    color: #081522;
-    border-radius: 4px;
-}
-
-.cards {
-    display: flex;
-    gap: 1.5rem;
-    justify-content: center;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-}
-
-.card {
-    background: #B6C9DA;
-    padding: 1.5rem;
-    border: 1px solid #eee;
-    width: 200px;
-    box-shadow: 0 4px 6px black;
-    transition: all 0.3s ease;
-}
-
-.card:hover {
-    box-shadow: 0 12px 24px black;
-    transform: translateY(-10px);
-    border-color: #28618F;
-}
-
-.hometext h2, p {
+/* Homepage Text */
+.hometext h2,
+.hometext p {
     text-align: center;
-    font-size: bold;
+    font-weight: bold;
 }
 
+/* Homepage Hero */
 .home {
     min-height: 80vh;
     display: flex;
@@ -328,20 +316,93 @@ textarea::placeholder {
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: linear-gradient(135deg, rgba(23, 47, 73, 0.82), rgba(144, 181, 212, 0.28));
+
+    background: linear-gradient(
+        135deg,
+        rgba(23, 47, 73, 0.82),
+        rgba(144, 181, 212, 0.28)
+    );
+
     color: #EDF5FF;
-    padding: 2rem;
+    padding: 2rem 2rem 3rem;
+    margin-bottom: 2rem;
 }
 
+/* Homepage Heading */
 .home h1 {
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
 }
 
+/* Homepage Button */
+.button {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #B6C9DA;
+    color: #081522;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+/* Homepage Cards */
+.cards {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+}
+
+/* Individual Cards */
+.card {
+    background: #B6C9DA;
+    color: #081522;
+    padding: 1.5rem;
+    border: 1px solid #eee;
+    width: 200px;
+    max-width: 100%;
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.card a {
+    color: #174A75;
+}
+
+.card:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+    transform: translateY(-10px);
+    border-color: #28618F;
+}
+
+/* Homepage Responsive Layout */
+@media (max-width: 40rem) {
+    .home {
+        padding: 2rem 1rem 3rem;
+    }
+
+    .cards {
+        gap: 1rem;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+/*#endregion*/
+
+
 /*#region JOBS.HTML*/
 
-/* Short Description of Page */
-.shortdescript{
+/* Short Description */
+.shortdescript {
     display: flex;
 }
 
@@ -358,6 +419,7 @@ textarea::placeholder {
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: .35rem 1rem;
+
     background: var(--panel);
     padding: 1rem;
     border-left: 4px solid var(--accent);
@@ -378,38 +440,163 @@ textarea::placeholder {
         grid-template-columns: 1fr;
     }
 }
-
 /*#endregion*/
 
 
 /*#region APPLY.HTML*/
 
-/* Application form styling goes here */
+/* Application Heading */
+.page-apply main h2 {
+    color: var(--accent-warm);
+}
 
+/* Form Spacing */
+.page-apply form {
+    display: grid;
+    gap: 1.25rem;
+}
+
+/* Form Sections */
+.page-apply form > section > fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: rgba(242, 203, 131, 0.05);
+}
+
+/* Alternating Section Colours */
+.page-apply form > section:nth-of-type(even) > fieldset {
+    background: rgba(134, 217, 197, 0.06);
+}
+
+/* Section Titles */
+.page-apply legend {
+    color: var(--accent-warm);
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    padding: 0 0.5rem;
+}
+
+/* Input Groups */
+.page-apply .field {
+    margin-bottom: 1.25rem;
+}
+
+.page-apply .field:last-child {
+    margin-bottom: 0;
+}
+
+/* Field Labels */
+.page-apply .field > label {
+    display: block;
+    color: var(--accent-mint);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+/* Text Inputs and Dropdowns */
+.page-apply .field > input,
+.page-apply .field > select,
+.page-apply .field > textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: rgba(8, 21, 34, 0.55);
+    color: var(--ink);
+    font: inherit;
+}
+
+/* Input Focus */
+.page-apply input:focus-visible,
+.page-apply select:focus-visible,
+.page-apply textarea:focus-visible {
+    outline: 2px solid var(--accent-mint);
+    outline-offset: 2px;
+}
+
+/* Help Text */
+.page-apply .hint {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+}
+
+/* Radio Buttons and Checkboxes */
+.page-apply input[type="radio"],
+.page-apply input[type="checkbox"] {
+    accent-color: var(--accent-mint);
+}
+
+/* Radio Button Groups */
+.page-apply .inline-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.5rem 1rem 0.5rem 0;
+}
+
+/* Skills Checklist */
+.page-apply .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.page-apply .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+/* Submit Button */
+.page-apply button[type="submit"] {
+    padding: 0.85rem 2rem;
+    background: var(--accent-warm);
+    color: #081522;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.page-apply button[type="submit"]:hover {
+    background: #FFE1A8;
+}
+
+/* Application Help Sidebar */
+.page-apply aside {
+    border-top: 3px solid var(--accent-mint);
+}
+
+.page-apply aside h2 {
+    color: var(--accent-mint);
+}
 /*#endregion*/
-
 
 
 /*#region ABOUT.HTML*/
 
-/* Content spacing */
+/* Content Spacing */
 .page-about main > section {
     padding: 1.5rem 2rem;
     margin-bottom: 1.5rem;
     min-width: 0;
 }
 
-/* Keep more of the timetable visible on narrow screens. */
-@media (max-width: 40rem) {
-    .page-about main > .timetable-panel {
-        padding-inline: 1rem;
-    }
-}
-
-/* Scrollable timetable container */
+/* Scrollable Timetable */
 .page-about .timetable-scroll {
     width: 100%;
     max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
 }
 
@@ -421,7 +608,7 @@ textarea::placeholder {
     margin: 1rem 0;
 }
 
-/* Table cells */
+/* Table Cells */
 .page-about .timetable-scroll th,
 .page-about .timetable-scroll td {
     border: 1px solid var(--rule);
@@ -430,14 +617,37 @@ textarea::placeholder {
     vertical-align: top;
 }
 
-/* Table headings */
+/* Table Headings */
 .page-about .timetable-scroll th {
     background: rgba(31, 78, 121, 0.10);
     color: var(--accent);
 }
 
+/* Timetable Subject Colours */
+.page-about .TNE {
+    color: #86D9C5;
+    background: rgba(134, 217, 197, 0.10);
+}
+
+.page-about .COS29 {
+    color: #F2CB83;
+    background: rgba(242, 203, 131, 0.10);
+}
+
+.page-about .COS31 {
+    color: #A9CEFF;
+    background: rgba(169, 206, 255, 0.10);
+}
+
+.page-about .COS32 {
+    color: #D3B7F5;
+    background: rgba(211, 183, 245, 0.10);
+}
+
+/* Images */
 .images {
     width: 300px;
+    max-width: 100%;
     height: auto;
     float: right;
     border: 2px solid #EDF5FF;
@@ -445,91 +655,172 @@ textarea::placeholder {
 
 #CoFounders {
     width: 500px;
+    max-width: 100%;
     height: auto;
     border: 2px solid #EDF5FF;
 }
 
-
+/* Mobile Layout */
+@media (max-width: 40rem) {
+    .page-about main > .timetable-panel {
+        padding-inline: 1rem;
+    }
+}
 /*#endregion*/
-
 
 
 /*#region ENHANCEMENTS.HTML*/
 
-/* Enhancements page styling goes here */
-
-/*#endregion*/
-
-
-/*#endregion*/
-
-
-.enhancements {
-    max-width: 700px;
-    margin: 60px auto;
-    padding: 20px;
+/* Enhancements Page Container */
+.page-enhancements .enhancements {
+    width: 100%;
+    max-width: 100%;
+    margin: 2rem auto;
+    padding: 1.5rem;
 }
 
-.enhancements h2 {
+.page-enhancements .enhancements h2 {
     text-align: center;
-    margin-bottom: 40px;
-    color: #081522;
+    margin-bottom: 2rem;
+    color: var(--accent);
     font-size: 2rem;
     font-weight: 700;
 }
 
-details {
-    margin-bottom: 12px;
-    border: 1px solid #0B1B2D;
-    border-radius: 6px;
-    background: #B6C9DA;
-    transition: all 0.2s ease-in-out;
-}
-
-details:hover {
-    border-color: #1D4568;
-    box-shadow: 0 2px 4px #081522;
-}
-
-summary {
-    padding: 16px, 20px;
+/* Emergency IT Support Button */
+.page-enhancements button {
+    padding: 0.75rem 1.5rem;
+    background: #1D4568;
+    color: var(--ink);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
     cursor: pointer;
-    font-weight: 500;
-    color: #1f2937;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 }
 
-summary::-webkit-details-maker {
+.page-enhancements button:hover {
+    background: #28618F;
+}
+
+/* Emergency Support Popover */
+#it-emergency {
+    width: min(420px, 90vw);
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 2rem;
+    margin: auto;
+
+    background: #142B43;
+    color: var(--ink);
+
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+#it-emergency::backdrop {
+    background: rgba(0, 5, 15, 0.75);
+}
+
+#it-emergency .verified {
     display: none;
+    margin-top: 1rem;
 }
 
-summary::after {
-    content: '+';
-    font-size: 1.25rem;
-    color: #eee;
-    font-weight: 400;
-    transition: transform 0.2s ease;
+#human-check:checked ~ .verified {
+    display: block;
 }
 
-details[open] summary::after {
-    content: '-';
-    color:rgba(16, 35, 63, 0.36);
+/* Two-row Joke Gallery */
+.page-enhancements .joke-gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, 210px);
+    grid-auto-columns: 240px;
+    gap: 1rem;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+
+    padding: 1rem 0;
 }
 
-details[open] {
-    border-color: rgba(16, 35, 63, 0.36);
-    box-shadow: 0 4px 6px -1px rgba(16, 35, 63, 0.36);
+/* Flip Cards */
+.page-enhancements .joke {
+    height: 210px;
+    perspective: 1000px;
+    scroll-snap-align: start;
 }
 
-.answer {
-    padding: 0 20px 20px 20px;
-    color: #0B1B2D;
-    line-height: 1.6;
-    font-size: 0.95rem;
-    border-top: 1px solid #EDF5FF;
-    margin-top: 0;
-    padding-top: 12px;
+/* Card Interaction */
+.page-enhancements .joke summary {
+    display: block;
+    position: relative;
+    height: 100%;
+    list-style: none;
+    cursor: pointer;
+
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
 }
+
+.page-enhancements .joke summary::marker {
+    content: "";
+}
+
+.page-enhancements .joke[open] summary {
+    transform: rotateY(180deg);
+}
+
+/* Front and Back Faces */
+.page-enhancements .front,
+.page-enhancements .back {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+
+    background: var(--panel);
+    color: var(--ink);
+    text-align: center;
+
+    backface-visibility: hidden;
+    overflow-wrap: anywhere;
+}
+
+.page-enhancements .back {
+    transform: rotateY(180deg);
+    background: #205580;
+    border-color: var(--accent);
+}
+
+/* Keyboard Focus */
+.page-enhancements .joke summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .page-enhancements .joke summary {
+        transition: none;
+    }
+
+    .page-enhancements .joke-gallery {
+        scroll-snap-type: none;
+    }
+}
+
+/*#endregion*/
+
+
+/*#endregion*/

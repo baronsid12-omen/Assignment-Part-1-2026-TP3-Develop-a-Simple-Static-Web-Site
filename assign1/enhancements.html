@@ -2,67 +2,103 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8" />
-    <meta name="description" content="About page for group assignment" />
-    <meta name="keywords" content="HTML, CSS, JavaScript" />
+    <meta charset="utf-8">
+    <meta name="description" content="Ace IT Dad Joke Certification">
+    <meta name="keywords" content="Ace IT, Programming, Dad Jokes">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="Authors" content="Sid, Koi, Emerson" />
+    <meta name="author" content="Sid, Koi, Emerson">
 
     <link rel="stylesheet" href="styles/style.css">
-    <title>FAQ | Ace IT</title>
+    <title>Dad Joke Certification | Ace IT</title>
 </head>
 
+<body class="page-enhancements">
 
-<body class="page-about">
     <header>
-        <h1>FAQ</h1>
+        <h1>Official Certification of Dad Joke Proficiency</h1>
+
         <nav>
             <div class="logo">Ace IT</div>
             <ul>
-                <li><a href="index.html" class="navbtn" aria-current="page">Home</a></li>
+                <li><a href="index.html" class="navbtn">Home</a></li>
                 <li><a href="jobs.html" class="navbtn">Jobs</a></li>
                 <li><a href="apply.html" class="navbtn">Apply</a></li>
                 <li><a href="about.html" class="navbtn">About</a></li>
-                <li><a href="enhancements.html" class="navbtn">FAQ</a></li>
+                <li><a href="enhancements.html" class="navbtn"
+                       aria-current="page">Dad Jokes</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
+        <!-- Intro -->
         <section class="enhancements">
-            <h2>Common Questions</h2>
-            <details>
-                <summary>question 1</summary>
-                <div class="answer">
-                    <p>answer</p>
-                </div>
-            </details>
+            <h2>Ace IT Dad Joke Certification</h2>
 
-            <details>
-                <summary>question 2</summary>
-                <div class="answer">
-                    <p>answer</p>
-                </div>
-            </details>
+            <p>To debug, or not to debug, that is the question.</p>
+            <p>Every qualified IT professional must know at least ten terrible dad jokes.</p>
 
-            <details>
-                <summary>question 3</summary>
-                <div class="answer">
-                    <p>answer</p>
-                </div>
-            </details>
-
-            <details>
-                <summary>question 4</summary>
-                <div class="answer">
-                    <p>answer</p>
-                </div>
-            </details>
-
+            <button type="button" popovertarget="it-emergency">
+                Emergency IT Support
+            </button>
         </section>
+
+        <!-- Emergency Support -->
+        <div id="it-emergency" popover>
+            <h2>CRITICAL SYSTEM ALERT</h2>
+            <p>ERROR 404: Sense of humour not found.</p>
+            <p>Have you tried turning it off and on again?</p>
+
+            <input type="checkbox" id="human-check">
+            <label for="human-check">I am a human.</label>
+
+            <div class="verified">
+                <p>Human intelligence: questionable.</p>
+                <p>Access granted.</p>
+
+                <button type="button" popovertarget="it-emergency"
+                        popovertargetaction="hide">
+                    Continue
+                </button>
+            </div>
+        </div>
+
+        <!-- Dad Joke Gallery -->
+        <section class="enhancements">
+            <h2>The Hall of Lame</h2>
+            <p>Scroll horizontally to navigate the Dad-a-base. Click a card to reveal its punchline.</p>
+
+            <div class="joke-gallery">
+
+                <details class="joke"><summary><span class="front">Why was the computer cold?</span><span class="back">It left its Windows open.</span></summary></details>
+
+                <details class="joke"><summary><span class="front">Why did C++ go to therapy?</span><span class="back">Too many unresolved references.</span></summary></details>
+
+                <details class="joke"><summary><span class="front">Why did Python get arrested?</span><span class="back">Improper indentation.</span></summary></details>
+
+                <details class="joke"><summary><span class="front">Why did HTML invite CSS?</span><span class="back">It needed someone with style.</span></summary></details>
+
+                <details class="joke"><summary><span class="front">Why couldn't the programmer sleep?</span><span class="back">They had too many bugs.</span></summary></details>
+
+                <details class="joke"><summary><span class="front">Why did the CSS developer need space?</span><span class="back">They needed more margin.</span></summary></details>
+
+                <details class="joke"><summary><span class="front">Why did the router break up?</span><span class="back">It lost its connection.</span></summary></details>
+
+                <details class="joke"><summary><span class="front">Why did the programmer quit?</span><span class="back">They didn't get arrays.</span></summary></details>
+
+                <details class="joke"><summary><span class="front">Why do programmers prefer dark mode?</span><span class="back">Because light attracts bugs.</span></summary></details>
+
+                <details class="joke"><summary><span class="front">Why does PHP keep secrets?</span><span class="back">Everything happens server-side.</span></summary></details>
+
+            </div>
+        </section>
+
     </main>
 
+    <footer>
+        <p>&copy; 2026 Ace IT</p>
+        <p>Professional IT solutions... (And jokes)</p>
+    </footer>
 
 </body>
-
 </html>
