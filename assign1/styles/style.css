@@ -41,9 +41,6 @@ nav ul {
     list-style: none;
 }
 
-nav a {
-    font-weight: 600;
-}
 
 /* Sidebar Typography */
 aside {
@@ -62,6 +59,29 @@ footer {
 /*#endregion*/
 
 /*#region 2. GLOBAL LAYOUT*/
+
+/*Navigation Bar and Buttons */
+
+.navbar{
+    display: flex;
+    gap: 12px;
+}
+
+.navbtn{
+    display: inline-block;
+    background-color: #28618F;
+    position: right;
+    padding: 5px 15px;
+    text-decoration: none; /* removed yucky underline */
+    border-radius: 18px;
+}
+
+.navbtn:hover{
+    background-color: #1D4568;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px #E2DFD2 ;
+}
+
 
 /* Box Sizing */
 * {
@@ -171,15 +191,6 @@ header p {
     color: var(--muted);
 }
 
-/* Navigation */
-nav a {
-    color: var(--accent);
-    transition: color 0.25s ease;
-}
-
-nav a:hover {
-    color: var(--ink);
-}
 
 /* Sidebar */
 aside {
@@ -328,6 +339,11 @@ textarea::placeholder {
 }
 
 /*#region JOBS.HTML*/
+
+/* Short Description of Page */
+.shortdescript{
+    display: flex;
+}
 
 /* Two-column Page Layout */
 .layout {
