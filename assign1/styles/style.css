@@ -12,11 +12,11 @@ Sections:
 
 /* Base Typography */
 body {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Segoe UI", "Comic Sans MS", Arial, sans-serif;
     line-height: 1.6;
 }
 
-/* Sans-serif Elements */
+/* Headings, navigation, and form controls consistent */
 h1,
 h2,
 h3,
@@ -24,8 +24,12 @@ h4,
 nav,
 aside,
 footer,
-.jobmeta {
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+.jobmeta,
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
 /* Navigation Logo */
@@ -180,12 +184,12 @@ body {
     background-image:
         radial-gradient(
             circle at 15% 20%,
-            rgba(53, 156, 154, 0.17)
+            rgba(53, 156, 154, 0.17),
             transparent 45%
         ),
         radial-gradient(
             circle at 85% 80%,
-            rgba(242, 203, 131, 0.10)
+            rgba(242, 203, 131, 0.10),
             transparent 45%
         ),
         linear-gradient(
@@ -471,7 +475,7 @@ textarea::placeholder {
 /* Section Titles */
 .page-apply legend {
     color: var(--accent-warm);
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: inherit;
     font-weight: bold;
     padding: 0 0.5rem;
 }
@@ -666,6 +670,11 @@ textarea::placeholder {
 
 /*#region ENHANCEMENTS.HTML*/
 
+/* Comic Sans for the entire Dad Jokes page, including navigation */
+body.page-enhancements {
+    font-family: "Comic Sans MS", Arial, sans-serif;
+}
+
 /* Enhancements Page Container */
 .page-enhancements .enhancements {
     width: 100%;
@@ -848,7 +857,7 @@ details:hover {
 }
 
 summary {
-    padding: 16px, 20px;
+    padding: 16px 20px;
     cursor: pointer;
     font-weight: 500;
     color: rgba(140, 46, 203, 0.931);
